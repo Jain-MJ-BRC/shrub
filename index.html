@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrub — Zero-Water Cooling for AI Data Centers</title>
+  <meta
+    name="description"
+    content="Shrub cools AI data centers without wasting water by moving server heat through a sealed CO₂ loop—then turning that heat into warmth for buildings, greenhouses, and carbon capture."
+  />
+  <meta property="og:title" content="Shrub: Zero-Water Cooling for AI Data Centers" />
+  <meta
+    property="og:description"
+    content="Shrub cools AI data centers without wasting water—and turns their leftover heat into warmth for buildings, greenhouses, and carbon capture."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/shrub-logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/shrub-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Shrub home">
+        <img class="brand-logo" src="assets/shrub-logo.jpg" alt="Shrub logo" width="34" height="34" />
+        <span class="brand-name">Shrub</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#proof">How It Works</a>
+        <a href="#model">See the Math</a>
+        <a href="#architecture">Our Plan</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. ABOVE THE FOLD: HERO -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Clean cooling for AI computers</span>
+          </div>
+
+          <h1 id="hero-headline">Shrub: Zero-Water Cooling for AI Data Centers</h1>
+
+          <p class="hero-sub">
+            Big AI computers get really hot and usually burn through millions of gallons of clean water just to cool down. Shrub traps that heat inside a sealed loop of recycled CO₂ instead—using zero water and turning the leftover heat into hot water (75°C+) for buildings, greenhouses, and carbon capture.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#model" class="btn btn-primary" id="hero-model-btn">
+              <span>See How the Math Works</span>
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M3 8h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#proof" class="btn btn-ghost">Read the Short Version</a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="Key goals at a glance">
+            <div>
+              <dt>Water Wasted</dt>
+              <dd class="metric-emerald">0 gallons</dd>
+            </div>
+            <div>
+              <dt>Heat We Reuse</dt>
+              <dd class="metric-amber">75°C+ water</dd>
+            </div>
+            <div>
+              <dt>How It Moves Heat</dt>
+              <dd>One sealed loop</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Simple Inline SVG Loop Diagram -->
+        <figure class="hero-visual" aria-label="Simple diagram showing how Shrub moves heat from AI computers into usable hot water with zero water">
+          <div class="schematic-card">
+            <div class="schematic-head">
+              <span class="mono-label">HOW THE LOOP WORKS</span>
+              <span class="status-tag">No water inside</span>
+            </div>
+
+            <svg class="loop-svg" viewBox="0 0 460 355" role="img" aria-label="Sealed CO2 loop picking up heat from AI computers, squeezing it hotter, sharing the heat out, and cooling back down to repeat">
+              <defs>
+                <linearGradient id="coolToHot" gradientUnits="userSpaceOnUse" x1="85" y1="198" x2="85" y2="106">
+                  <stop offset="0%" stop-color="#3DF981" />
+                  <stop offset="50%" stop-color="#09E8B9" />
+                  <stop offset="100%" stop-color="#FF9D4D" />
+                </linearGradient>
+                <linearGradient id="hxTop" gradientUnits="userSpaceOnUse" x1="134" y1="84" x2="362" y2="84">
+                  <stop offset="0%" stop-color="#FF9D4D" />
+                  <stop offset="55%" stop-color="#F6C165" />
+                  <stop offset="100%" stop-color="#09E8B9" />
+                </linearGradient>
+                <marker id="arrowHot" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 1 L7 4 L0 7 Z" fill="#FF9D4D" />
+                </marker>
+                <marker id="arrowDash" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 1 L7 4 L0 7 Z" fill="#8EA8D4" />
+                </marker>
+              </defs>
+
+              <!-- Outer frame -->
+              <rect x="18" y="36" width="424" height="220" rx="18" fill="rgba(33,241,147,0.03)" stroke="rgba(205,228,255,0.14)" stroke-dasharray="4 5" />
+              <text x="34" y="54" class="svg-eyebrow">SEALED CO₂ LOOP · REUSED NONSTOP</text>
+
+              <!-- Main Cycle Pipes -->
+              <path d="M85 198 L85 106" stroke="url(#coolToHot)" stroke-width="3.4" fill="none" stroke-linecap="round" />
+              <path d="M134 84 L362 84" stroke="url(#hxTop)" stroke-width="3.6" fill="none" stroke-linecap="round" />
+              <path d="M362 84 L362 198" stroke="#09E8B9" stroke-width="3.4" fill="none" stroke-linecap="round" />
+              <path d="M362 206 L85 206" stroke="#3DF981" stroke-width="3.4" fill="none" stroke-linecap="round" />
+
+              <!-- Animated flow dots -->
+              <path d="M85 206 L85 84 L362 84 L362 206 Z" class="flow-pulse" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.6" stroke-dasharray="6 24" />
+
+              <!-- Outbound warmth arrow -->
+              <path d="M245 64 L245 28" stroke="#FF9D4D" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrowHot)" />
+              <text x="230" y="19" text-anchor="middle" class="svg-hot-tag">HOT WATER OUT → BUILDINGS, FARMS &amp; CARBON CAPTURE</text>
+
+              <!-- Inbound heat arrow -->
+              <path d="M214 248 L214 226" stroke="#FF9D4D" stroke-width="2" marker-end="url(#arrowHot)" />
+              <text x="214" y="266" text-anchor="middle" class="svg-muted">Heat coming off hot AI computers</text>
+
+              <!-- Compressor -->
+              <rect x="36" y="64" width="98" height="42" rx="10" fill="#071C42" stroke="#FF9D4D" stroke-width="1.8" />
+              <text x="85" y="82" text-anchor="middle" class="svg-node-title">SQUEEZE</text>
+              <text x="85" y="96" text-anchor="middle" class="svg-node-sub">Makes gas hotter</text>
+
+              <!-- Heat Handoff -->
+              <rect x="182" y="64" width="126" height="42" rx="10" fill="#0E1E3B" stroke="#FF9D4D" stroke-width="1.8" />
+              <text x="245" y="82" text-anchor="middle" class="svg-node-title">SHARE HEAT</text>
+              <text x="245" y="96" text-anchor="middle" class="svg-node-sub">Warms up clean water</text>
+
+              <!-- Valve -->
+              <rect x="314" y="122" width="96" height="42" rx="10" fill="#061D42" stroke="#09E8B9" stroke-width="1.8" />
+              <text x="362" y="140" text-anchor="middle" class="svg-node-title">COOL DOWN</text>
+              <text x="362" y="154" text-anchor="middle" class="svg-node-sub">Releases pressure</text>
+
+              <!-- Computer Plate -->
+              <rect x="136" y="185" width="156" height="42" rx="10" fill="#062244" stroke="#3DF981" stroke-width="1.8" />
+              <text x="214" y="203" text-anchor="middle" class="svg-node-title">AI COMPUTERS</text>
+              <text x="214" y="217" text-anchor="middle" class="svg-node-sub">CO₂ soaks up their heat</text>
+
+              <!-- Friendly step badges -->
+              <g class="state-badge" data-state="1">
+                <circle cx="85" cy="206" r="11" fill="#01122E" stroke="#3DF981" stroke-width="2" />
+                <text x="85" y="210" text-anchor="middle" class="svg-state-num">1</text>
+                <text x="48" y="210" text-anchor="middle" class="svg-state-cap">Warm</text>
+              </g>
+              <g class="state-badge" data-state="2">
+                <circle cx="158" cy="84" r="11" fill="#01122E" stroke="#FF9D4D" stroke-width="2" />
+                <text x="158" y="88" text-anchor="middle" class="svg-state-num">2</text>
+                <text x="158" y="119" text-anchor="middle" class="svg-state-cap-hot">~90°C</text>
+              </g>
+              <g class="state-badge" data-state="3">
+                <circle cx="362" cy="84" r="11" fill="#01122E" stroke="#F6C165" stroke-width="2" />
+                <text x="362" y="88" text-anchor="middle" class="svg-state-num">3</text>
+                <text x="406" y="88" text-anchor="middle" class="svg-state-cap">~45°C</text>
+              </g>
+              <g class="state-badge" data-state="4">
+                <circle cx="362" cy="206" r="11" fill="#01122E" stroke="#09E8B9" stroke-width="2" />
+                <text x="362" y="210" text-anchor="middle" class="svg-state-num">4</text>
+                <text x="408" y="210" text-anchor="middle" class="svg-state-cap">~18°C</text>
+              </g>
+
+              <!-- Separate Future Add-Ons -->
+              <line x1="18" y1="286" x2="442" y2="286" stroke="rgba(205,228,255,0.12)" stroke-dasharray="3 4" />
+              <rect x="18" y="300" width="196" height="44" rx="10" fill="rgba(255,157,77,0.08)" stroke="rgba(255,157,77,0.34)" />
+              <text x="116" y="319" text-anchor="middle" class="svg-sec-title">Later: Carbon Capture</text>
+              <text x="116" y="334" text-anchor="middle" class="svg-sec-sub">Pulls CO₂ from air to fill the loop</text>
+
+              <path d="M214 322 L244 322" stroke="#8EA8D4" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrowDash)" />
+
+              <rect x="246" y="300" width="196" height="44" rx="10" fill="rgba(33,241,147,0.07)" stroke="rgba(33,241,147,0.34)" />
+              <text x="344" y="319" text-anchor="middle" class="svg-sec-title">Later: Farms &amp; Algae</text>
+              <text x="344" y="334" text-anchor="middle" class="svg-sec-sub">Extra CO₂ only (separate pipe)</text>
+            </svg>
+
+            <div class="schematic-foot">
+              <span>Recycled CO₂ (R744) stays sealed inside</span>
+              <a href="#model">Try it yourself ↓</a>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. THREE QUICK PROOF BLOCKS -->
+    <section class="section proof-section" id="proof" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-label">THE SHORT VERSION</span>
+          <h2 id="proof-heading">Three things to know about Shrub.</h2>
+          <p class="section-sub">
+            You don't need an engineering degree to get this. Here is the whole idea in plain English.
+          </p>
+        </div>
+
+        <div class="proof-grid">
+          <!-- Card 1: The Problem -->
+          <article class="proof-card">
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="card-pill pill-problem">The Problem</span>
+            </div>
+            <h3>AI wastes a ton of water and heat</h3>
+            <p>
+              AI computers get super hot when they run. Most data centers cool them by using up millions of gallons of clean city water every day, and then they just throw all that leftover heat away into the sky.
+            </p>
+            <div class="card-meta">
+              <span>Clean water gets wasted</span>
+              <span>Useful heat gets dumped</span>
+            </div>
+          </article>
+
+          <!-- Card 2: The Solution -->
+          <article class="proof-card proof-card-accent">
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="card-pill pill-arch">Our Fix</span>
+            </div>
+            <h3>A sealed loop puts that heat to work</h3>
+            <p>
+              Shrub uses recycled CO₂ inside closed pipes instead of water. It pulls heat off the computers, boosts the temperature high enough to be useful (75°C+), and sends that warmth to buildings, greenhouses, or carbon capture—without using a drop of water.
+            </p>
+            <div class="card-meta">
+              <span>Zero water used</span>
+              <span>Same CO₂ reused nonstop</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Where We Are Now -->
+          <article class="proof-card">
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="card-pill pill-traction">Our Progress</span>
+            </div>
+            <h3>The math works, and we're building</h3>
+            <ul class="traction-list">
+              <li>
+                <span class="traction-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Math check finished:</strong>
+                  We tested the loop on a computer using Python and a physics library called CoolProp.
+                </div>
+              </li>
+              <li>
+                <span class="traction-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>First model underway:</strong>
+                  We're building a safe, small tabletop test rig to watch heat move through a closed loop.
+                </div>
+              </li>
+              <li>
+                <span class="traction-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Talking to real sites:</strong>
+                  We're reaching out to Bay Area data centers and local greenhouses to learn what they need.
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE MODEL (Friendly First, Technical Code Below) -->
+    <section class="section model-section" id="model" aria-labelledby="model-heading">
+      <div class="container">
+        <div class="model-header">
+          <div>
+            <span class="mono-label">HOW IT WORKS &amp; THE MATH</span>
+            <h2 id="model-heading">Play with the loop yourself.</h2>
+            <p class="section-sub">
+              Here is what happens step by step inside Shrub—followed by an interactive slider so you can see how squeezing the CO₂ harder makes hotter, more useful water. Technical judges can run the full Python code right underneath.
+            </p>
+          </div>
+          <div class="model-header-actions">
+            <a id="external-model-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              <span>Open CoolProp Repo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="download-py-btn">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 12.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Download Python Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Plain-English Steps -->
+        <div class="simple-steps" aria-label="Four simple steps of the cooling loop">
+          <div class="simple-step">
+            <span class="step-badge">1</span>
+            <h3>Cool the computers</h3>
+            <p>Cold CO₂ runs past the hot AI chips, soaks up their heat, and boils into a gas.</p>
+          </div>
+          <div class="simple-step">
+            <span class="step-badge step-hot">2</span>
+            <h3>Squeeze it hotter</h3>
+            <p>A pump squeezes that gas tightly—just like a bike pump gets warm—so it gets hot enough to reuse.</p>
+          </div>
+          <div class="simple-step">
+            <span class="step-badge step-gold">3</span>
+            <h3>Share the warmth</h3>
+            <p>The hot CO₂ warms up clean water for nearby buildings, greenhouses, or carbon capture.</p>
+          </div>
+          <div class="simple-step">
+            <span class="step-badge">4</span>
+            <h3>Chill and repeat</h3>
+            <p>A valve lets the CO₂ expand and cool right back down so it can go cool the chips again.</p>
+          </div>
+        </div>
+
+        <div class="model-grid">
+          <!-- Left: Controls + Live Diagram -->
+          <div class="model-panel">
+            <div class="controls-bar">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="pressure-slider">How hard we squeeze the CO₂ (pressure)</label>
+                  <output id="pressure-val" for="pressure-slider">115 bar</output>
+                </div>
+                <input type="range" id="pressure-slider" min="90" max="130" step="1" value="115" />
+                <div class="range-hints">
+                  <span>Less squeeze (90)</span>
+                  <span id="popt-hint">Sweet spot ≈ 125 bar</span>
+                  <span>More squeeze (130)</span>
+                </div>
+              </div>
+
+              <div class="control-row-split">
+                <div class="control-group">
+                  <label for="water-in-select">How warm is the water coming back?</label>
+                  <div class="segmented" id="water-in-select" role="group" aria-label="Return water temperature">
+                    <button type="button" data-temp="25">Cool 25°C</button>
+                    <button type="button" data-temp="35">Warm 35°C</button>
+                    <button type="button" data-temp="40" class="is-active">Hot 40°C</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="mode-toggle">Where does the heat go?</label>
+                  <div class="segmented" id="mode-toggle" role="group" aria-label="Thermal routing mode">
+                    <button type="button" data-mode="municipal" class="is-active">Heat &amp; farms</button>
+                    <button type="button" data-mode="dac">Carbon + heat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic SVG Chart -->
+            <div class="ph-wrapper">
+              <div class="ph-title-row">
+                <span class="mono-label">LIVE LOOP CHART (FOR TECHNICAL REVIEWERS)</span>
+                <span class="ph-note">R744 pressure vs. heat energy</span>
+              </div>
+              <svg id="ph-svg" viewBox="0 0 540 270" role="img" aria-label="CO2 pressure and energy chart showing the 4 steps of the cooling loop"></svg>
+            </div>
+
+            <p class="disclaimer-line">
+              <strong>Honest note:</strong> Moving the slider shows a fast, close estimate right in your browser (using 1,000 W of computer heat as a simple example). Judges can run the full <code>CoolProp</code> Python file below to double-check every exact number.
+            </p>
+          </div>
+
+          <!-- Right: Friendly Outputs + Simple Table -->
+          <div class="model-panel model-outputs">
+            <div class="kpi-grid" aria-live="polite">
+              <div class="kpi-tile">
+                <span class="kpi-label">Heat gained per unit of power</span>
+                <strong id="kpi-cop">3.46×</strong>
+                <span class="kpi-sub">called "Heating COP" (higher is better)</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Power needed to squeeze</span>
+                <strong id="kpi-work">406 W</strong>
+                <span class="kpi-sub">to handle 1,000 W of computer heat</span>
+              </div>
+              <div class="kpi-tile kpi-amber">
+                <span class="kpi-label">Hottest point inside loop</span>
+                <strong id="kpi-t2">90°C</strong>
+                <span class="kpi-sub" id="kpi-t2-sub">hot enough to make 75°C+ water</span>
+              </div>
+              <div class="kpi-tile kpi-emerald">
+                <span class="kpi-label">Usable heat sent out</span>
+                <strong id="kpi-qout">1,406 W</strong>
+                <span class="kpi-sub" id="kpi-qout-sub">for buildings &amp; greenhouses</span>
+              </div>
+            </div>
+
+            <div class="warning-banner" id="pressure-warning" hidden>
+              <strong>Not squeezed enough yet:</strong> When the water coming back is already warm, low pressure barely lets the CO₂ cool down. Slide the bar to the right toward the sweet spot so the loop works properly.
+            </div>
+
+            <div class="table-wrap">
+              <table class="state-table">
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>What happens</th>
+                    <th>Bar</th>
+                    <th>Temp</th>
+                    <th>State</th>
+                  </tr>
+                </thead>
+                <tbody id="state-table-body">
+                  <!-- Populated by app.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula-box">
+              <div class="formula-row">
+                <span>Sweet-spot pressure guide</span>
+                <code>P<sub>opt</sub> ≈ 2.6 × exit temp + 7.5 bar</code>
+              </div>
+              <div class="formula-row">
+                <span>Amount turning to gas after valve</span>
+                <code id="metric-flash">44% gas / 56% liquid</code>
+              </div>
+              <div class="formula-row">
+                <span>CO₂ flowing around per second</span>
+                <code id="metric-mdot">10.2 g/s</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded CoolProp Python Script -->
+        <div class="code-card">
+          <div class="code-card-head">
+            <div>
+              <span class="mono-label">FOR ENGINEERS &amp; JUDGES · shrub_r744_model.py</span>
+              <p class="code-caption">Want to check the real math? Copy or download this Python file and run it with CoolProp.</p>
+            </div>
+            <button type="button" class="btn btn-small" id="copy-py-btn">Copy Code</button>
+          </div>
+          <pre class="code-block"><code id="coolprop-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR PLAN & HONEST BOUNDARIES -->
+    <section class="section arch-section" id="architecture" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-label">OUR PLAN</span>
+          <h2 id="arch-heading">Building one step at a time—and being honest about what's ready.</h2>
+          <p class="section-sub">
+            We're starting with the simplest core loop first, then adding the rest once the first part is tested and proven.
+          </p>
+        </div>
+
+        <div class="module-strip">
+          <article class="module-item">
+            <span class="module-num">STEP 01</span>
+            <h3>Cool the computers &amp; reuse the heat</h3>
+            <p>
+              This is our main focus. Sealed CO₂ replaces water to pull heat off AI computers, boosts the temperature, and hands that warmth to nearby buildings or greenhouses.
+            </p>
+            <span class="phase-badge phase-now">Working on this now</span>
+          </article>
+
+          <article class="module-item">
+            <span class="module-num">STEP 02</span>
+            <h3>Power carbon capture with leftover heat</h3>
+            <p>
+              Later, the hottest part of the loop can warm up a carbon-capture machine. That pulls CO₂ straight out of city air and keeps our cooling loop topped up all year.
+            </p>
+            <span class="phase-badge phase-next">Coming later</span>
+          </article>
+
+          <article class="module-item">
+            <span class="module-num">STEP 03</span>
+            <h3>Feed extra CO₂ to plants &amp; algae</h3>
+            <p>
+              Because the sealed cooling loop never uses up its CO₂, any extra captured CO₂ travels through a completely separate pipe to help greenhouses or Spirulina algae grow.
+            </p>
+            <span class="phase-badge phase-next">Coming later</span>
+          </article>
+        </div>
+
+        <div class="honesty-grid" role="region" aria-label="What is ready now vs. what comes later">
+          <div class="honesty-col">
+            <span class="mono-label status-now">WHAT WE'RE DOING RIGHT NOW</span>
+            <ul>
+              <li>Finished our computer model of the CO₂ cooling loop using Python and CoolProp.</li>
+              <li>Building a safe, low-cost tabletop version to watch warm fluid carry heat from one tank to another.</li>
+              <li>Reaching out to Bay Area data centers and commercial greenhouses to see where our idea fits best.</li>
+            </ul>
+          </div>
+          <div class="honesty-col">
+            <span class="mono-label status-later">WHAT WE'LL TEST NEXT IN A LAB</span>
+            <ul>
+              <li>Running real pressurized CO₂ safely in an engineering lab instead of warm water on a desk.</li>
+              <li>Checking whether one CO₂ loop saves more energy and money than regular water cooling plus a heater.</li>
+              <li>Connecting real carbon-capture machines and separate greenhouse CO₂ pipes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER / CONTACT -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a class="brand footer-brand" href="#top" aria-label="Back to top">
+          <img class="brand-logo brand-logo-lg" src="assets/shrub-logo.jpg" alt="Shrub logo" width="44" height="44" />
+          <span class="brand-name">Shrub</span>
+        </a>
+        <p class="footer-tagline">
+          Cooling AI computers without wasting water—and putting their leftover heat to work.
+        </p>
+      </div>
+
+      <div class="footer-contact">
+        <div class="founder-block">
+          <p class="founder-name">Mishka Jain</p>
+          <p class="founder-role">Founder, Shrub · San Francisco Bay Area</p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="email-link" href="mailto:mishkaj76@gmail.com">mishkaj76@gmail.com</a>
+          <button type="button" class="btn btn-small" id="copy-email-btn">Copy Email</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Shrub · Early Concept &amp; Modeling Stage</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
